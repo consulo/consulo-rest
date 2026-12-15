@@ -1,5 +1,10 @@
 package com.jetbrains.rest.structureView;
 
+import consulo.annotation.access.RequiredReadAction;
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
 import com.jetbrains.rest.psi.RestElement;
 import com.jetbrains.rest.psi.RestTitle;
 import consulo.fileEditor.structureView.StructureViewTreeElement;
@@ -33,18 +38,14 @@ public class RestStructureViewElement implements StructureViewTreeElement {
     }
 
     @Override
-    public void navigate(boolean requestFocus) {
-        myElement.navigate(requestFocus);
+    public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+        return myElement.navigateAsync();
     }
 
     @Override
-    public boolean canNavigate() {
-        return myElement.canNavigate();
-    }
-
-    @Override
-    public boolean canNavigateToSource() {
-        return myElement.canNavigateToSource();
+    @RequiredReadAction
+    public NavigateOptions calcNavigateOptions() {
+        return myElement.calcNavigateOptions();
     }
 
     @Override
